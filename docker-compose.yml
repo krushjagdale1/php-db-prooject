@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  web:
+    image: php:8.2-apache
+    container_name: php_app
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      - db
+    command: >
+      bash -c "docker-php-ext-install mysqli &&
+      apache2-foreground"
+
+  db:
+    image: mariadb:10.6
+    container_name: mariadb
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: testdb
+      MYSQL_USER: testuser
+      MYSQL_PASSWORD: test123
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
